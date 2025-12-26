@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Онлайн Компилятор</title>
+<style>
+body {
+    background: #121212;
+    color: white;
+    font-family: Arial;
+    padding: 20px;
+}
+select, button {
+    padding: 10px;
+    font-size: 16px;
+}
+textarea {
+    width: 100%;
+    height: 250px;
+    background: #000;
+    color: #00ff00;
+    font-family: monospace;
+    padding: 10px;
+    margin-top: 10px;
+}
+#output {
+    background: #000;
+    color: #00ff00;
+    padding: 10px;
+    margin-top: 15px;
+    min-height: 120px;
+    white-space: pre-wrap;
+}
+</style>
+</head>
+<body>
+
+<h2>🧠 Онлайн компилятор (JS / Python / C++)</h2>
+
+<select id="lang">
+    <option value="python">Python</option>
+    <option value="cpp">C++</option>
+</select>
+
+<br><br>
+
+<textarea id="code">// Напиши код здесь</textarea><br>
+
+<button onclick="run()">▶ Запустить</button>
+
+<pre id="output"></pre>
+
+<script>
+function run() {
+    const lang = document.getElementById("lang").value;
+    const code = document.getElementById("code").value;
+
+    fetch("/run", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ language: lang, code: code })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("output").textContent = data.output;
+    });
+}
+</script>
+
+</body>
+</html>
